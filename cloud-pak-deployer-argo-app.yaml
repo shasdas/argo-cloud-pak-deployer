@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cloud-pak-deployer-argo-app
+  namespace: cloud-pak-deployer-gitops
+spec:
+  destination:
+    namespace: cloud-pak-deployer
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    path: app
+    repoURL: https://github.ibm.com/shaswda1/argo-cloud-pak-deployer
+    targetRevision: main
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: false
+    syncOptions:
+    - CreateNamespace=true

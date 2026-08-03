@@ -1,0 +1,251 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cloud-pak-deployer-config
+  namespace: cloud-pak-deployer
+data:
+  cpd-config.yaml: |    
+    global_config:
+      environment_name: cloud-pak-deployer
+      cloud_platform: existing-ocp
+      ibm_cloud_region: eu-de
+      env_id: nedbank-ocp-dev
+      confirm_destroy: False
+
+    openshift:
+    - name: "nedbank-ocp-dev"
+      ocp_version: "4.12"
+      cluster_name: "nedbank-ocp-dev"
+      domain_name: ""
+      infrastructure:
+        type: ibm-roks
+      openshift_storage:
+      - storage_name: ocs-storagecluster
+        storage_type: ocs
+        ocs_storage_label: ocs
+        ocs_storage_size_gb: 3000
+        ocs_version: "4.12"
+      
+    cp4d:
+    - project: cpd
+      openshift_cluster_name: "nedbank-ocp-dev"
+      cp4d_version: 4.7.1
+      cp4d_entitlement: cpd-enterprise
+      cp4d_production_license: True
+      accept_licenses: True
+      sequential_install: False
+      operators_project: cpd-operators
+      cartridges:
+      - name: cp-foundation
+        license_service:
+          state: disabled
+          threads_per_core: 2
+      
+      - name: lite
+
+      - name: scheduler 
+        state: removed
+        
+    
+
+      - name: analyticsengine 
+        description: Analytics Engine Powered by Apache Spark 
+        size: small 
+        state: removed
+
+      - name: bigsql
+        description: Db2 Big SQL
+        state: removed
+
+      - name: ca
+        description: Cognos Analytics
+        size: small
+        instances:
+        - name: ca-instance
+          metastore_ref: ca-metastore
+        state: removed
+
+      - name: cde
+        description: Cognos Dashboards
+        state: removed
+      
+      - name: match360
+        description: IBM Match 360
+        size: small
+        wkc_enabled: false
+        state: installed
+
+      - name: datagate
+        description: Db2 Data Gate
+        state: removed
+
+      - name: datastage-ent
+        description: DataStage Enterprise
+        state: removed
+
+      - name: datastage-ent-plus
+        description: DataStage Enterprise Plus
+        state: removed
+         
+
+      - name: db2
+        description: Db2 OLTP
+        size: small
+        instances:
+        - name: ca-metastore
+          metadata_size_gb: 20
+          data_size_gb: 20
+          backup_size_gb: 20  
+          transactionlog_size_gb: 20
+        state: removed
+
+      - name: db2wh
+        description: Db2 Warehouse
+        state: removed
+
+      - name: dmc
+        description: Db2 Data Management Console
+        state: removed
+
+      - name: dods
+        description: Decision Optimization
+        size: small
+        state: removed
+
+      - name: dp
+        description: Data Privacy
+        size: small
+        state: removed
+
+      - name: dpra
+        description: Data Privacy Risk Assessment
+        state: removed
+
+      - name: dv
+        description: Data Virtualization
+        size: small 
+        instances:
+        - name: data-virtualization
+        state: removed
+
+      
+      - name: edb_cp4d
+        description: EDB Postgres
+        state: removed
+        instances:
+          - name: instance1
+            version: "13.5"
+           
+
+      - name: factsheet
+        description: AI Factsheets
+        size: small
+        state: removed
+
+      - name: hadoop
+        description: Execution Engine for Apache Hadoop
+        size: small
+        state: removed
+
+      - name: openpages
+        description: OpenPages
+        state: removed
+
+      
+      - name: planning-analytics
+        description: Planning Analytics
+        state: removed
+
+      - name: replication
+        description: Data Replication
+        license: IDRC
+        size: small
+        state: removed
+
+      - name: rstudio
+        description: RStudio Server with R 3.6
+        size: small
+        state: removed
+
+      - name: spss
+        description: SPSS Modeler
+        state: removed
+
+      - name: voice-gateway
+        description: Voice Gateway
+        replicas: 1
+        state: removed
+
+      - name: watson-assistant
+        description: Watson Assistant
+        size: small
+        state: removed
+
+      - name: watson-discovery
+        description: Watson Discovery
+        state: removed
+
+      
+      - name: watson-ks
+        description: Watson Knowledge Studio
+        size: small
+        state: removed
+
+      - name: watson-openscale
+        description: Watson OpenScale
+        size: small
+        state: removed
+
+      - name: watson-speech
+        description: Watson Speech (STT and TTS)
+        stt_size: xsmall
+        tts_size: xsmall
+        state: removed
+
+      - name: wkc
+        description: Watson Knowledge Catalog
+        size: small
+        state: removed
+        installation_options:
+          install_wkc_core_only: False
+          enableKnowledgeGraph: False
+          enableDataQuality: False
+          enableFactSheet: False
+          enableMANTA: False
+
+      - name: wml
+        description: Watson Machine Learning
+        size: small
+        state: removed
+
+      - name: wml-accelerator
+        description: Watson Machine Learning Accelerator
+        replicas: 1
+        size: small
+        state: removed
+
+      - name: ws
+        description: Watson Studio
+        state: removed
+
+      - name: ws-pipelines
+        description: Watson Studio Pipelines
+        state: removed
+
+      - name: ws-runtimes
+        description: Watson Studio Runtimes
+        runtimes:
+        - ibm-cpd-ws-runtime-py39
+        - ibm-cpd-ws-runtime-222-py
+        - ibm-cpd-ws-runtime-py39gpu
+        - ibm-cpd-ws-runtime-222-pygpu
+        - ibm-cpd-ws-runtime-r36
+        - ibm-cpd-ws-runtime-222-r
+        state: removed 
+
+    
+      - name: productmaster
+        description: Product Master
+        size: small  
+        state: removed
