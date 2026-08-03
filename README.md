@@ -5,8 +5,7 @@
 # Demo First
 If you've ever encountered challenges while deploying IBM CP4 software, you might find this video quite helpful. Enjoy!
 	
-[![Watch the Demo](assets/demo-thumbnail.png)](https://github.com/shasda/argo-cloud-pak-deployer
-/releases/download/v1.0.0/cp4d-deployer-argocd.mp4)
+[![Watch the Demo](assets/demo-thumbnail.png)](https://github.com/shasdas/argo-cloud-pak-deployer/releases/download/v1.0.0/cp4d-deployer-argocd.mp4)
 
 
 # Table of Contents
