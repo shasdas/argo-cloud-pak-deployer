@@ -5,7 +5,7 @@
 # Demo First
 If you've ever encountered challenges while deploying IBM CP4 software, you might find this video quite helpful. Enjoy!
 	
-[![Watch the Demo](assets/demo-thumbnail.png)](<video controls src="https://stshas.blob.core.windows.net/public-demo/Adobe%20Express%20-%20cp4d-deployer-argocd%20(1).mp4" title="./assets/cp4d-deployer-argocd.mp4"></video>)
+[![Watch the Demo](assets/demo-thumbnail.png)](https://github.com/user-attachments/assets/860e25dc-ce8a-49d2-a968-60cff2ac46d0)
 
 💡 **Note:** Due to high-quality streaming, this video may take 10-15 seconds to begin playback after clicking the play button. Please be patient while it buffers.
 
